@@ -1,0 +1,15 @@
+{
+  "name": {
+    "ar": "غرفة التحكم",
+    "en": "Control Room"
+  },
+  "repository": "https://github.com/anamkmdo1-hub/control-room-test",
+  "author_email": "223556219+Copilot@users.noreply.github.com",
+  "features": [
+    "fonts",
+    "color",
+    "breadcrumb",
+    "filters"
+  ],
+  "settings": []
+}
