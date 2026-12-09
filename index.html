@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Your Alias</title>
+<meta name="description" content="">
+<meta name="theme-color" content="#07080a">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+</head>
+<body class="is-boot">
+
+<!-- ===== 1 · pre-show: "starting soon" → hold to go live ===== -->
+<section id="boot" aria-label="Starting soon">
+  <div class="boot-inner">
+    <img id="bootLogo" class="boot-logo" alt="" width="72" height="72">
+    <p class="mono boot-kicker">STARTING SOON</p>
+    <h1 class="boot-title" id="bootTitle">YOUR ALIAS</h1>
+    <ul class="boot-list mono" id="bootList" aria-hidden="true"></ul>
+    <button type="button" id="goBtn" class="go" aria-label="Hold to go live" disabled>
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="go-track" cx="60" cy="60" r="54"/><circle class="go-fill" id="goFill" cx="60" cy="60" r="54"/></svg>
+      <span class="go-core"><i></i><b class="mono" id="goLabel">WAIT</b></span>
+    </button>
+    <p class="mono boot-hint" id="bootHint">Preparing the room…</p>
+    <button type="button" class="boot-skip mono" id="skipBtn">Skip</button>
+  </div>
+</section>
+
+<!-- ===== 2 · the room ===== -->
+<div id="worlds" aria-hidden="true">
+  <video id="vidA" muted loop playsinline preload="none"></video>
+  <video id="vidB" muted loop playsinline preload="none"></video>
+  <div class="worlds-scrim"></div>
+</div>
+
+<div id="app" hidden>
+  <header class="bar">
+    <a class="brand" href="#lobby" data-go="lobby" aria-label="Lobby">
+      <img id="brandLogo" alt="" width="30" height="30"><span id="brandName">YOUR ALIAS</span>
+    </a>
+    <div class="bar-mid mono">
+      <span class="air" id="air"><i></i><b id="airText">ON AIR</b></span>
+      <span class="tc" id="tc" aria-label="Time on the site">00:00:00</span>
+    </div>
+    <div class="bar-end">
+      <span class="chip mono" id="worldChip" hidden></span>
+      <button type="button" class="ibtn" id="paletteBtn" aria-label="Open command palette"><span class="mono">Ctrl K</span></button>
+      <button type="button" class="ibtn" id="fsBtn" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+  </header>
+
+  <main id="stage" tabindex="-1">
+    <i class="vf tl"></i><i class="vf tr"></i><i class="vf bl"></i><i class="vf br"></i>
+    <p class="scene-tag mono" id="sceneTag">SCENE 01 · LOBBY</p>
+
+    <!-- LOBBY -->
+    <section class="scene" id="s-lobby" data-scene="lobby" aria-label="Lobby">
+      <canvas id="spectrum" aria-hidden="true"></canvas>
+      <div class="lobby">
+        <p class="mono lobby-kicker"><span id="roleWord">Streamer</span><span class="caret">_</span></p>
+        <h2 class="mega" id="mega" aria-label="Your Alias"></h2>
+        <p class="lobby-tag" id="tagline"></p>
+        <div class="lobby-cta">
+          <button type="button" class="btn solid" data-go="channels"><span>Enter the channels</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button type="button" class="btn" data-go="about">About me</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="scene" id="s-about" data-scene="about" aria-label="About">
+      <div class="about">
+        <figure class="cam">
+          <i class="vf tl"></i><i class="vf tr"></i><i class="vf bl"></i><i class="vf br"></i>
+          <img id="camImg" alt="">
+          <span class="rec mono"><i></i>REC</span>
+          <figcaption class="third">
+            <span class="third-bar"></span>
+            <b id="thirdName">YOUR NAME</b>
+            <span class="mono" id="thirdRole">Streamer · Developer</span>
+          </figcaption>
+        </figure>
+        <div class="about-side">
+          <div class="term" role="img" aria-label="Profile">
+            <div class="term-top mono"><i></i><i></i><i></i><span>profile.js</span></div>
+            <pre class="term-body mono" id="termBody"></pre>
+          </div>
+          <p class="about-bio" id="bio"></p>
+          <div class="tiles">
+            <div class="tile"><span class="mono">LOCAL TIME</span><b id="localTime" class="mono">--:--</b><em id="localCity"></em></div>
+            <div class="tile"><span class="mono">ON THIS PAGE</span><b id="sessionTime" class="mono">00:00</b><em>minutes</em></div>
+            <a class="tile link" id="mailTile" href="#" hidden><span class="mono">CONTACT</span><b id="mailText"></b><em>email</em></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHANNELS -->
+    <section class="scene" id="s-channels" data-scene="channels" aria-label="Channels">
+      <div class="console-head">
+        <h2 class="h2">Channels</h2>
+        <p class="mono">Hit <b>S</b> on a strip to solo it. The whole room switches to its world.</p>
+      </div>
+      <div class="console" id="console"></div>
+    </section>
+
+    <!-- REEL -->
+    <section class="scene" id="s-reel" data-scene="reel" aria-label="Reel">
+      <div class="reel-head"><h2 class="h2">Reel</h2><p class="mono" id="reelCount">CLIP 01 / 01</p></div>
+      <div class="reel" id="reel"></div>
+    </section>
+  </main>
+
+  <footer class="dock">
+    <nav class="scenes" id="scenes" aria-label="Scenes"></nav>
+    <div class="mixer" id="mixer">
+      <div class="deck">
+        <button type="button" class="ibtn" id="prevBtn" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M7 5v14M19 5l-9 7 9 7z"/></svg></button>
+        <button type="button" class="ibtn play" id="playBtn" aria-label="Play / pause"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+        <button type="button" class="ibtn" id="nextBtn" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M17 5v14M5 5l9 7-9 7z"/></svg></button>
+      </div>
+      <div class="now">
+        <span class="mono now-label">NOW PLAYING</span>
+        <b id="trackTitle">—</b>
+      </div>
+      <canvas id="vu" width="120" height="28" aria-hidden="true"></canvas>
+      <button type="button" class="ibtn" id="muteBtn" aria-label="Mute"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><g class="w"><path d="M16.5 9a4.5 4.5 0 010 6"/><path d="M19 6.5a8 8 0 010 11"/></g><g class="x"><path d="M17 9l5 6M22 9l-5 6"/></g></svg></button>
+      <label class="fader"><span class="mono">MASTER</span><input id="vol" type="range" min="0" max="1" step="0.01" aria-label="Master volume"></label>
+    </div>
+  </footer>
+</div>
+
+<!-- stinger transition -->
+<div id="stinger" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><img id="stingLogo" alt=""></div>
+
+<!-- command palette -->
+<div id="palette" hidden>
+  <div class="pal-box" role="dialog" aria-label="Command palette">
+    <input id="palInput" class="mono" placeholder="Type a command…  (scene, channel, mute)" autocomplete="off" spellcheck="false">
+    <ul id="palList" role="listbox"></ul>
+    <p class="mono pal-foot"><span>↑↓ choose</span><span>Enter run</span><span>Esc close</span></p>
+  </div>
+</div>
+
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;background:#07080a;color:#eee;font:16px system-ui;z-index:999">Please enable JavaScript to enter this site.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>
